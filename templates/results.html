@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados da Análise - EmailClassifier AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>EmailClassifier AI</h1>
+                        <span>Resultados da Análise</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <a href="{{ url_for('index') }}" class="back-btn">
+                        <i class="fas fa-arrow-left"></i>
+                        Voltar
+                    </a>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Results Summary -->
+            <section class="results-summary">
+                <div class="summary-card">
+                    <div class="summary-header">
+                        <div class="summary-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div class="summary-info">
+                            <h2>Resumo da Análise</h2>
+                            <p>Resultados detalhados da classificação do email</p>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-stats">
+                        <div class="stat-item">
+                            <div class="stat-value" id="categoryValue">-</div>
+                            <div class="stat-label">Categoria</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="confidenceValue">-</div>
+                            <div class="stat-label">Confiança</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="responseTimeValue">-</div>
+                            <div class="stat-label">Tempo de Resposta</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Detailed Results -->
+            <section class="detailed-results">
+                <div class="results-grid">
+                    <!-- Classification Card -->
+                    <div class="result-card large-card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-tags"></i>
+                            </div>
+                            <div class="card-title">
+                                <h3>Classificação</h3>
+                                <p>Análise detalhada da categoria do email</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card-content">
+                            <div class="classification-result">
+                                <div class="category-display" id="categoryDisplay">
+                                    <div class="category-badge large">
+                                        <i class="fas fa-question"></i>
+                                        <span class="category-text">Processando...</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="confidence-display">
+                                    <div class="confidence-header">
+                                        <span>Nível de Confiança</span>
+                                        <span class="confidence-percent" id="confidencePercent">0%</span>
+                                    </div>
+                                    <div class="confidence-meter large">
+                                        <div class="confidence-track">
+                                            <div class="confidence-fill" id="confidenceFill"></div>
+                                        </div>
+                                        <div class="confidence-labels">
+                                            <span>Baixa</span>
+                                            <span>Média</span>
+                                            <span>Alta</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="analysis-details">
+                                    <h4>Detalhes da Análise</h4>
+                                    <div class="details-grid" id="analysisDetails">
+                                        <div class="detail-item">
+                                            <i class="fas fa-check-circle"></i>
+                                            <span>Palavras-chave identificadas: <strong id="keywordsCount">0</strong></span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <i class="fas fa-brain"></i>
+                                            <span>Modelo de IA: <strong>BERT Multilingual</strong></span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <i class="fas fa-clock"></i>
+                                            <span>Timestamp: <strong id="analysisTime">-</strong></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Response Card -->
+                    <div class="result-card large-card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-reply"></i>
+                            </div>
+                            <div class="card-title">
+                                <h3>Resposta Sugerida</h3>
+                                <p>Resposta automática gerada pela IA</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card-content">
+                            <div class="response-section">
+                                <div class="response-header">
+                                    <div class="response-meta">
+                                        <span class="response-type" id="responseType">Resposta Automática</span>
+                                        <span class="response-length" id="responseLength">0 caracteres</span>
+                                    </div>
+                                    <div class="response-actions">
+                                        <button class="action-btn copy-response" id="copyResponseBtn">
+                                            <i class="fas fa-copy"></i>
+                                            Copiar
+                                        </button>
+                                        <button class="action-btn edit-response" id="editResponseBtn">
+                                            <i class="fas fa-edit"></i>
+                                            Editar
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="response-content">
+                                    <div class="response-text" id="responseText">
+                                        <p>Carregando resposta...</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="response-footer">
+                                    <div class="response-tips">
+                                        <h5>
+                                            <i class="fas fa-lightbulb"></i>
+                                            Dicas para usar esta resposta:
+                                        </h5>
+                                        <ul>
+                                            <li>Revise o conteúdo antes de enviar</li>
+                                            <li>Personalize de acordo com o contexto</li>
+                                            <li>Verifique informações específicas do caso</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Email Content Card -->
+                    <div class="result-card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="card-title">
+                                <h3>Conteúdo Original</h3>
+                                <p>Email analisado pelo sistema</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card-content">
+                            <div class="email-preview">
+                                <div class="email-meta">
+                                    <div class="email-info">
+                                        <span class="email-subject" id="emailSubject">Sem assunto</span>
+                                        <span class="email-length" id="emailLength">0 caracteres</span>
+                                    </div>
+                                    <button class="action-btn view-original" id="viewOriginalBtn">
+                                        <i class="fas fa-expand"></i>
+                                        Ver Completo
+                                    </button>
+                                </div>
+                                
+                                <div class="email-content-preview">
+                                    <pre id="emailContentPreview">Carregando conteúdo do email...</pre>
+                                </div>
+                                
+                                <div class="email-stats">
+                                    <div class="stat-badge">
+                                        <i class="fas fa-font"></i>
+                                        <span>Palavras: <strong id="wordCount">0</strong></span>
+                                    </div>
+                                    <div class="stat-badge">
+                                        <i class="fas fa-clock"></i>
+                                        <span>Análise: <strong id="processingTime">0s</strong></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Insights Card -->
+                    <div class="result-card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="card-title">
+                                <h3>Insights e Estatísticas</h3>
+                                <p>Métricas e dados da análise</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card-content">
+                            <div class="insights-content">
+                                <div class="insight-item">
+                                    <div class="insight-icon success">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <div class="insight-info">
+                                        <span class="insight-value" id="productiveScore">0%</span>
+                                        <span class="insight-label">Score Produtivo</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="insight-item">
+                                    <div class="insight-icon warning">
+                                        <i class="fas fa-times"></i>
+                                    </div>
+                                    <div class="insight-info">
+                                        <span class="insight-value" id="unproductiveScore">0%</span>
+                                        <span class="insight-label">Score Improdutivo</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="insight-chart">
+                                    <div class="chart-container">
+                                        <canvas id="analysisChart" width="200" height="200"></canvas>
+                                    </div>
+                                    <div class="chart-legend">
+                                        <div class="legend-item">
+                                            <span class="legend-color productive"></span>
+                                            <span>Produtivo</span>
+                                        </div>
+                                        <div class="legend-item">
+                                            <span class="legend-color unproductive"></span>
+                                            <span>Improdutivo</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="insight-tips">
+                                    <h5>Recomendações:</h5>
+                                    <div id="recommendationsList">
+                                        <div class="recommendation">
+                                            <i class="fas fa-info-circle"></i>
+                                            <span>Analisando dados...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Actions Section -->
+            <section class="actions-section">
+                <div class="actions-card">
+                    <h3>Próximas Ações</h3>
+                    <div class="actions-grid">
+                        <button class="action-btn primary" id="newAnalysisBtn">
+                            <i class="fas fa-plus"></i>
+                            Nova Análise
+                        </button>
+                        <button class="action-btn secondary" id="saveResultsBtn">
+                            <i class="fas fa-download"></i>
+                            Salvar Resultados
+                        </button>
+                        <button class="action-btn secondary" id="shareResultsBtn">
+                            <i class="fas fa-share"></i>
+                            Compartilhar
+                        </button>
+                        <button class="action-btn secondary" id="exportPdfBtn">
+                            <i class="fas fa-file-pdf"></i>
+                            Exportar PDF
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <div class="logo-icon small">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h3>EmailClassifier AI</h3>
+                            <span>Inteligência Artificial Aplicada</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Privacidade</a>
+                    <a href="#" class="footer-link">Termos</a>
+                    <a href="#" class="footer-link">Suporte</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div class="modal" id="emailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Conteúdo Completo do Email</h3>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <pre id="fullEmailContent">Carregando...</pre>
+            </div>
+            <div class="modal-footer">
+                <button class="action-btn" id="copyEmailBtn">
+                    <i class="fas fa-copy"></i>
+                    Copiar Conteúdo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="editModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>Editar Resposta</h3>
+                <button class="modal-close" id="editModalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <textarea id="editResponseText" rows="10" placeholder="Edite a resposta sugerida..."></textarea>
+            </div>
+            <div class="modal-footer">
+                <button class="action-btn secondary" id="cancelEditBtn">
+                    Cancelar
+                </button>
+                <button class="action-btn primary" id="saveEditBtn">
+                    <i class="fas fa-save"></i>
+                    Salvar Alterações
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+            </div>
+            <div class="loading-text">
+                <h4>Processando Resultados</h4>
+                <p>Gerando análise detalhada...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/results.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>

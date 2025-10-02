@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Classifier AI - Sistema Inteligente de Classificação</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>EmailClassifier AI</h1>
+                        <span>Sistema Inteligente</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h2 class="hero-title">
+                        Classificação Inteligente de Emails
+                    </h2>
+                    <p class="hero-subtitle">
+                        Automatize a análise e resposta de emails corporativos com tecnologia de IA avançada
+                    </p>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-bolt"></i>
+                        <div class="stat-info">
+                            <span class="stat-number">+95%</span>
+                            <span class="stat-label">Precisão</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <div class="stat-info">
+                            <span class="stat-number">2s</span>
+                            <span class="stat-label">Análise</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-chart-line"></i>
+                        <div class="stat-info">
+                            <span class="stat-number">24/7</span>
+                            <span class="stat-label">Disponível</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="card glass-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-envelope-open-text"></i>
+                        </div>
+                        <div class="card-title">
+                            <h3>Analisar Email</h3>
+                            <p>Insira o conteúdo do email ou faça upload de arquivo</p>
+                        </div>
+                    </div>
+
+                    <form id="emailForm" class="email-form">
+                        <!-- Text Input -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-pen-fancy"></i>
+                                Texto do Email
+                            </label>
+                            <div class="input-wrapper">
+                                <textarea 
+                                    id="emailText" 
+                                    name="email_text" 
+                                    placeholder="Cole o conteúdo do email aqui ou comece a digitar..."
+                                    rows="6"
+                                    class="modern-textarea"
+                                ></textarea>
+                                <div class="textarea-footer">
+                                    <span class="char-count" id="charCount">0 caracteres</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Divider -->
+                        <div class="divider">
+                            <span class="divider-text">ou</span>
+                        </div>
+
+                        <!-- File Upload -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                Upload de Arquivo
+                            </label>
+                            <div class="file-upload-area" id="fileUploadArea">
+                                <input type="file" id="emailFile" name="email_file" accept=".txt,.pdf" class="file-input">
+                                <div class="upload-content">
+                                    <i class="fas fa-file-upload"></i>
+                                    <h4>Arraste ou clique para selecionar</h4>
+                                    <p>Arquivos suportados: .txt, .pdf</p>
+                                    <span class="file-types">TXT, PDF</span>
+                                </div>
+                                <div class="upload-preview" id="uploadPreview">
+                                    <i class="fas fa-file"></i>
+                                    <div class="file-info">
+                                        <span class="file-name" id="fileName">Nenhum arquivo selecionado</span>
+                                        <span class="file-size" id="fileSize">-</span>
+                                    </div>
+                                    <button type="button" class="remove-file" id="removeFile">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="submit-btn modern-btn" id="submitBtn">
+                            <span class="btn-content">
+                                <i class="fas fa-magic"></i>
+                                Classificar Email
+                            </span>
+                            <div class="btn-loader" id="btnLoader">
+                                <div class="loader-dots">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection">
+                <div class="card glass-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div class="card-title">
+                            <h3>Resultados da Análise</h3>
+                            <p>Classificação e resposta gerada automaticamente</p>
+                        </div>
+                    </div>
+                    <div id="resultsContent" class="results-content">
+                        <div class="empty-state">
+                            <i class="fas fa-search"></i>
+                            <h4>Nenhuma análise realizada</h4>
+                            <p>Envie um email para ver os resultados da classificação</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção de Caixa de Entrada Inteligente -->
+            <section class="inbox-section" id="inboxSection">
+                <div class="card glass-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-inbox"></i>
+                        </div>
+                        <div class="card-title">
+                            <h3>Caixa de Entrada Inteligente</h3>
+                            <p>Conecte seu email e analise automaticamente com IA</p>
+                        </div>
+                    </div>
+
+                    <div class="card-content">
+                        <!-- Conexão Rápida -->
+                        <div class="quick-connect">
+                            <div class="connect-card">
+                                <div class="connect-header">
+                                    <i class="fab fa-google"></i>
+                                    <div class="connect-info">
+                                        <h4>Conectar Gmail</h4>
+                                        <p>Análise automática da sua caixa de entrada</p>
+                                    </div>
+                                </div>
+                                <form id="gmailConnectForm" class="connect-form">
+                                    <div class="form-row">
+                                        <input type="email" placeholder="seu.email@gmail.com" required>
+                                        <input type="password" placeholder="Senha de App" required>
+                                        <button type="submit" class="connect-btn">
+                                            <i class="fas fa-bolt"></i>
+                                            Conectar
+                                        </button>
+                                    </div>
+                                    <small class="form-note">
+                                        💡 Use <strong>Senha de App</strong> do Google. 
+                                        <a href="#" class="help-link">Como criar?</a>
+                                    </small>
+                                </form>
+                            </div>
+
+                            <div class="connect-card">
+                                <div class="connect-header">
+                                    <i class="fab fa-microsoft"></i>
+                                    <div class="connect-info">
+                                        <h4>Conectar Outlook</h4>
+                                        <p>Integração com Office 365/Outlook</p>
+                                    </div>
+                                </div>
+                                <form id="outlookConnectForm" class="connect-form">
+                                    <div class="form-row">
+                                        <input type="email" placeholder="seu.email@outlook.com" required>
+                                        <input type="password" placeholder="Sua senha" required>
+                                        <button type="submit" class="connect-btn">
+                                            <i class="fas fa-bolt"></i>
+                                            Conectar
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Status de Conexão -->
+                        <div class="connection-status" id="connectionStatus" style="display: none;">
+                            <div class="status-header">
+                                <div class="status-indicator connected">
+                                    <i class="fas fa-circle"></i>
+                                    <span>Conectado</span>
+                                </div>
+                                <div class="account-info">
+                                    <div class="account-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="account-details">
+                                        <strong id="connectedEmail">email@exemplo.com</strong>
+                                        <span>Última sincronização: <span id="lastSync">Agora</span></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Controles Rápidos -->
+                            <div class="quick-actions">
+                                <button class="action-btn primary large" id="scanInbox">
+                                    <i class="fas fa-search"></i>
+                                    Analisar Caixa de Entrada
+                                </button>
+                                <button class="action-btn secondary" id="autoScan">
+                                    <i class="fas fa-robot"></i>
+                                    Modo Automático
+                                </button>
+                                <button class="action-btn secondary" id="disconnectBtn">
+                                    <i class="fas fa-plug"></i>
+                                    Desconectar
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Estatísticas em Tempo Real -->
+                        <div class="inbox-stats" id="inboxStats" style="display: none;">
+                            <div class="stats-grid">
+                                <div class="stat-card mini">
+                                    <div class="stat-icon productive">
+                                        <i class="fas fa-cogs"></i>
+                                    </div>
+                                    <div class="stat-data">
+                                        <span class="stat-value" id="productiveCount">0</span>
+                                        <span class="stat-label">Produtivos</span>
+                                    </div>
+                                </div>
+                                <div class="stat-card mini">
+                                    <div class="stat-icon unproductive">
+                                        <i class="fas fa-coffee"></i>
+                                    </div>
+                                    <div class="stat-data">
+                                        <span class="stat-value" id="unproductiveCount">0</span>
+                                        <span class="stat-label">Improdutivos</span>
+                                    </div>
+                                </div>
+                                <div class="stat-card mini">
+                                    <div class="stat-icon total">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div class="stat-data">
+                                        <span class="stat-value" id="totalEmails">0</span>
+                                        <span class="stat-label">Total</span>
+                                    </div>
+                                </div>
+                                <div class="stat-card mini">
+                                    <div class="stat-icon efficiency">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <div class="stat-data">
+                                        <span class="stat-value" id="efficiencyRate">0%</span>
+                                        <span class="stat-label">Eficiência</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lista de Emails -->
+                        <div class="inbox-view" id="inboxView" style="display: none;">
+                            <div class="inbox-header">
+                                <h4>📨 Caixa de Entrada</h4>
+                                <div class="inbox-controls">
+                                    <div class="filter-tabs">
+                                        <button class="filter-btn active" data-filter="all">
+                                            Todos <span class="count-badge" id="countAll">0</span>
+                                        </button>
+                                        <button class="filter-btn" data-filter="productive">
+                                            Produtivos <span class="count-badge" id="countProductive">0</span>
+                                        </button>
+                                        <button class="filter-btn" data-filter="unproductive">
+                                            Improdutivos <span class="count-badge" id="countUnproductive">0</span>
+                                        </button>
+                                        <button class="filter-btn" data-filter="unread">
+                                            Não lidos <span class="count-badge" id="countUnread">0</span>
+                                        </button>
+                                    </div>
+                                    <button class="refresh-btn" id="refreshInbox">
+                                        <i class="fas fa-sync-alt"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="email-list" id="emailList">
+                                <!-- Emails serão carregados aqui -->
+                                <div class="empty-inbox">
+                                    <i class="fas fa-inbox"></i>
+                                    <h5>Nenhum email encontrado</h5>
+                                    <p>Clique em "Analisar Caixa de Entrada" para começar</p>
+                                </div>
+                            </div>
+
+                            <!-- Loading para emails -->
+                            <div class="inbox-loading" id="inboxLoading" style="display: none;">
+                                <div class="loading-email">
+                                    <div class="email-skeleton">
+                                        <div class="skeleton-avatar"></div>
+                                        <div class="skeleton-content">
+                                            <div class="skeleton-line short"></div>
+                                            <div class="skeleton-line medium"></div>
+                                            <div class="skeleton-line long"></div>
+                                        </div>
+                                    </div>
+                                    <div class="email-skeleton">
+                                        <div class="skeleton-avatar"></div>
+                                        <div class="skeleton-content">
+                                            <div class="skeleton-line short"></div>
+                                            <div class="skeleton-line medium"></div>
+                                            <div class="skeleton-line long"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="features-section">
+                <div class="section-header">
+                    <h2>Por que usar nosso sistema?</h2>
+                    <p>Tecnologia avançada para otimizar sua comunicação corporativa</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>IA Avançada</h4>
+                        <p>Modelos de machine learning treinados para classificação precisa de emails em português</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h4>Processamento Rápido</h4>
+                        <p>Análise e geração de respostas em segundos, otimizando seu fluxo de trabalho</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>Seguro e Privado</h4>
+                        <p>Seus dados são processados localmente com total segurança e privacidade</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h4>Integração Fácil</h4>
+                        <p>Interface moderna e responsiva que se adapta a qualquer dispositivo</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h3>EmailClassifier AI</h3>
+                            <span>Inteligência Artificial Aplicada</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Privacidade</a>
+                    <a href="#" class="footer-link">Termos</a>
+                    <a href="#" class="footer-link">Suporte</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+            </div>
+            <div class="loading-text">
+                <h4>Processando seu email</h4>
+                <p>Analisando conteúdo e gerando resposta...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    <!-- WhatsApp Floating Button -->
+    <div class="whatsapp-float" id="whatsappFloat">
+        <div class="whatsapp-icon">
+            <i class="fab fa-whatsapp"></i>
+        </div>
+        <div class="whatsapp-tooltip">
+            Precisa de ajuda? Chama no WhatsApp!
+        </div>
+        
+        <!-- WhatsApp Modal -->
+        <div class="whatsapp-modal" id="whatsappModal">
+            <div class="whatsapp-modal-content">
+                <div class="whatsapp-modal-header">
+                    <div class="whatsapp-modal-avatar">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="whatsapp-modal-info">
+                        <h4>Suporte EmailClassifier</h4>
+                        <span class="status">Online • Geralmente responde instantaneamente</span>
+                    </div>
+                    <button class="whatsapp-close" id="whatsappClose">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="whatsapp-modal-body">
+                    <div class="chat-messages">
+                        <div class="message received">
+                            <div class="message-avatar">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div class="message-content">
+                                <p>Olá! 👋</p>
+                                <p>Eu sou o assistente do EmailClassifier AI. Como posso ajudar você hoje?</p>
+                                <span class="message-time">Agora</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <h5>Perguntas frequentes:</h5>
+                        <div class="quick-buttons">
+                            <button class="quick-btn" data-question="Como classificar um email?">
+                                📧 Como classificar um email?
+                            </button>
+                            <button class="quick-btn" data-question="Quais tipos de arquivo são suportados?">
+                                📄 Formatos suportados
+                            </button>
+                            <button class="quick-btn" data-question="Preciso de suporte técnico">
+                                🔧 Suporte técnico
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="whatsapp-modal-footer">
+                    <div class="message-input-container">
+                        <input 
+                            type="text" 
+                            class="message-input" 
+                            id="whatsappMessage"
+                            placeholder="Digite sua mensagem..."
+                        >
+                        <button class="send-btn" id="sendWhatsApp">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="whatsapp-actions">
+                        <button class="action-call" onclick="app.openWhatsApp('call')">
+                            <i class="fas fa-phone"></i>
+                            Ligar
+                        </button>
+                        <button class="action-chat" onclick="app.openWhatsApp('chat')">
+                            <i class="fab fa-whatsapp"></i>
+                            Abrir WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
